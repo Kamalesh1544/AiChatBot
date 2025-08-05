@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gemini ChatBot</title>
+</head>
+<body>
+    <h1>Gemini ChatBot</h1>
+    <input type="text" id="message" placeholder="Ask me anything" />
+    <button id="submitBtn">Ask</button>
+
+    <h2>Response:</h2>
+    <pre id="response"></pre>
+
+    <script>
+        document.getElementById("submitBtn").addEventListener("click", function() {
+            const message = document.getElementById("message").value;
+
+            fetch("http://localhost:8080/api/chat/responseAnswer=" + encodeURIComponent(message))
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("response").innerText = data;
+                })
+                .catch(err => {
+                    document.getElementById("response").innerText = "Error: " + err;
+                });
+        });
+    </script>
+</body>
+</html>
